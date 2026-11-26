@@ -868,7 +868,7 @@ String criarPayload(int umidadeSolo) {
   }
 
   json += "\"umidadeSolo\":";
-  json += String(umidadeSolo);
+  json += String(leituraSolo);
 
   json += "}";
 
