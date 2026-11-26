@@ -210,9 +210,6 @@ void loop() {
   // Mapeamento conforme o código de teste do sensor.
   // 4095 = seco
   // 1 = molhado
-  int umidadeSolo = map(leituraSolo, 4095, 1, 0, 100);
-
-  umidadeSolo = constrain(umidadeSolo, 0, 100);
 
   // ---------------------------------------------------
   // LEITURA DO DHT22
@@ -243,7 +240,6 @@ void loop() {
   Serial.println("===== LEITURA DOS SENSORES =====");
 
   Serial.printf("ADC do Sensor de Solo: %d\n", leituraSolo);
-  Serial.printf("Umidade do Solo: %d%%\n", umidadeSolo);
   Serial.printf("Umidade do Ar: %.2f%%\n", umidadeAr);
   Serial.printf("Temperatura: %.2f °C\n", temperatura);
   Serial.printf("Data/Hora: %s\n", obterDataHora().c_str());
@@ -253,7 +249,7 @@ void loop() {
   // ---------------------------------------------------
 
   String payload = criarPayload(
-    umidadeSolo,
+    leituraSolo,
     umidadeAr,
     temperatura
   );
@@ -899,7 +895,7 @@ String criarPayload(
   json += ",";
 
   json += "\"umidadeSolo\":";
-  json += String(umidadeSolo);
+  json += String(leituraSolo);
 
   json += "}";
 
