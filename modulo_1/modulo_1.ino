@@ -197,23 +197,9 @@ void loop() {
 
   int leituraSolo = analogRead(SENSOR_UMIDADE);
 
-  // Mapeamento:
+  // Mapeamento
   // 4095 = seco
   // 1 = molhado
-
-  int umidadeSolo = map(
-    leituraSolo,
-    4095,
-    1,
-    0,
-    100
-  );
-
-  umidadeSolo = constrain(
-    umidadeSolo,
-    0,
-    100
-  );
 
   // ---------------------------------------------------
   // EXIBIÇÃO DAS LEITURAS
@@ -228,11 +214,6 @@ void loop() {
   );
 
   Serial.printf(
-    "Umidade do Solo: %d%%\n",
-    umidadeSolo
-  );
-
-  Serial.printf(
     "Data/Hora: %s\n",
     obterDataHora().c_str()
   );
@@ -241,7 +222,7 @@ void loop() {
   // CRIA PAYLOAD
   // ---------------------------------------------------
 
-  String payload = criarPayload(umidadeSolo);
+  String payload = criarPayload(leituraSolo);
 
   Serial.println();
   Serial.println("Payload:");
@@ -607,7 +588,7 @@ void configurarServidorHTTP() {
 
     delay(2000);
 
-    ESP.restart();
+    ESP.restart(); 
   });
 }
 
